@@ -16,19 +16,19 @@ jobs:
       - name: Pasang Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '20'
+          node-version: '22'
 
-      - name: Pasang Java JDK 17
+      - name: Pasang Java JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
-          java-version: '17'
+          java-version: '21'
 
       - name: Sediakan projek Capacitor & Android
         run: |
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "AplikasiSaya" "com.contoh.aplikasisaya" --web-dir www
+          npx cap init "FlashcardEnglish" "com.flashcard.tahun1" --web-dir www
           npx cap add android
 
       - name: Bina fail APK
